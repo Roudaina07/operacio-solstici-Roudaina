@@ -38,10 +38,36 @@ function carregarEstat() {
   // ordreActiu (ORDENACIONS), cerca (text), tornActiu (1, 2 o 3),
   // tema ("nit" o "clar"), enllestides (array), inventari (nombres >= 0
   // per a CLAUS_INVENTARI), historial (array) i notes (text).
+  let textEstat;
+  try {
+    textEstat = localStorage.getItem(CLAU_ESTAT);
+    if (textEstat) {
+      textEstat = JSON.parse(textEstat);
+    };
+
+  } catch (error) { return; };
+  if (!textEstat) { return; };
+  if (DISTRICTES.includes(textEstat.districteActiu)) { estat.districteActiu = textEstat.districteActiu };
+  if (PRIORITATS.includes(textEstat.prioritatActiva)) { estat.prioritatActiva = textEstat.prioritatActiva };
+  if (ORDENACIONS.includes(textEstat.ordreActiu)) { estat.ordreActiu = textEstat.ordreActiu };
+  if (typeof textEstat.cerca == "string") { estat.cerca = textEstat.cerca };
+  if ([1, 2, 3].includes(textEstat.tornActiu)) { estat.tornActiu = textEstat.tornActiu };
+  if (textEstat.tema == ("nit") || textEstat.tema == ("clar")) { estat.tema = textEstat.tema };
+  if (Array.isArray(textEstat.enllestides)) { estat.enllestides = textEstat.enllestides };
+  if (Array.isArray(textEstat.historial)) { estat.historial = textEstat.historial };
+  if (typeof textEstat.notes == "string") { estat.notes = textEstat.notes };
+  if (textEstat.inventari) {
+    if (typeof textEstat.inventari.llacos == "number" && textEstat.inventari.llacos >= 0) { estat.inventari.llacos = textEstat.inventari.llacos };
+    if (typeof textEstat.inventari.torxes == "number" && textEstat.inventari.torxes >= 0) { estat.inventari.torxes = textEstat.inventari.torxes };
+    if (typeof textEstat.inventari.mantes == "number" && textEstat.inventari.mantes >= 0) { estat.inventari.mantes = textEstat.inventari.mantes };
+  };
+
 }
 
 function desarEstat() {
   // TODO 1: Desa estat a localStorage amb CLAU_ESTAT i JSON.stringify.
+  localStorage.setItem(CLAU_ESTAT, JSON.stringify(estat));
+
 }
 
 function esEnllestida(id) {
@@ -246,6 +272,7 @@ function iniciar() {
   document.querySelector("#botoInforme").addEventListener("click", generarInforme);
 
   carregarEstat();
+  desarEstat();
   sincronitzarControls();
   aplicarTema();
   pintarResum();
