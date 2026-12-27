@@ -138,7 +138,7 @@ function pintarCartes() {
     if (estat.prioritatActiva !== "Totes" && carta.prioritat !== estat.prioritatActiva) {
       continue;
     }
-    if (!carta.destinatari.toLocaleLowerCase().includes(cerca)) {
+    if (!carta.destinatari.toLocaleLowerCase().includes(cerca) && !carta.codi.toLocaleLowerCase().includes(cerca)) {
       continue;
     }
 
@@ -173,13 +173,21 @@ function pintarCartes() {
     boto.className = "boto boto--carta";
     boto.textContent = "Marca com a enllestida";
 
+    const posició = estat.enllestides.indexOf(carta.codi);
+    if (posició !== -1) {
+      targeta.classList.add("carta--enllestida")
+      boto.textContent = "Desfés";
+      boto.setAttribute("aria-label", "Desfés la carta de " + carta.destinatari);
+    } else {
+      boto.setAttribute("aria-label", "Marca com a enllestida la carta de " + carta.destinatari);
+    }
     targeta.appendChild(capcalera);
     targeta.appendChild(destinatari);
     targeta.appendChild(detall);
     targeta.appendChild(boto);
     llista.appendChild(targeta);
   }
-
+  if (llista.children.length === 0) { document.querySelector("#missatgeEstat").textContent = "No hi ha cap carta"; }
   // TODO 2: Afegeix els filtres de torn, districte, prioritat i cerca,
   // l'ordenació, la classe carta--enllestida, el text Desfés, l'aria-label,
   // el missatge a #missatgeEstat i el listener del botó (TODO 7).
