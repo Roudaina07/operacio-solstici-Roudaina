@@ -126,9 +126,19 @@ function pintarCartes() {
   // l'aria-label i el clic del botó.
   const llista = document.querySelector("#llistaCartes");
   llista.textContent = "";
+  const cerca = estat.cerca.trim().toLocaleLowerCase();
 
   for (const carta of CARTES) {
     if (carta.torn !== estat.tornActiu) {
+      continue;
+    }
+    if (estat.districteActiu !== "Tots" && carta.districte !== estat.districteActiu) {
+      continue;
+    }
+    if (estat.prioritatActiva !== "Totes" && carta.prioritat !== estat.prioritatActiva) {
+      continue;
+    }
+    if (!carta.destinatari.toLocaleLowerCase().includes(cerca)) {
       continue;
     }
 
