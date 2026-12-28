@@ -1,1 +1,2 @@
 Day1: he creado un repositorio y he empezado con la tarea 1 ,trabajando en las funciones para guardar y cargar los datos a través de localstorage 
+Day 2:  tasca 2:he creado la variable cerca para guardar el texto de busqueda en miniscula y sin espacios tambien he añadido los filtros por turno,por distrito y prioridad,y he comprobado si las tarjetas estan terminada utilizando indexof() , tambien he añadido el aria-label como atributo de boto
