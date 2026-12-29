@@ -88,6 +88,7 @@ function calcularCarregaTorn(torn) {
       totalEnllestides = totalEnllestides + carta.pesKg
     }
   } return totalEnllestides;
+
 }
 
 
@@ -96,7 +97,28 @@ function pintarResum() {
   // calcularCarregaTorn(estat.tornActiu). Actualitza amb textContent:
   // #totalCartes, #totalEnllestides, #totalPendents, #pesPendent i
   // #carregaTorn (format "X / " + CAPACITAT_TORN).
+  const total = CARTES.length;
+  let totalEnllestides = 0;
+  let pesPendents = 0;
+
+  for (const carta of CARTES) {
+    if (estat.enllestides.indexOf(carta.codi) !== -1) {
+      totalEnllestides = totalEnllestides + 1;
+    }
+    if (estat.enllestides.indexOf(carta.codi) === -1) {
+      pesPendents = pesPendents + carta.pesKg;
+    }
+  }
+  const totalPendents = total - totalEnllestides;
+  document.querySelector("#pesPendent").textContent = pesPendents;
+  document.querySelector("#totalPendents").textContent = totalPendents;
+  document.querySelector("#totalCartes").textContent = total;
+  document.querySelector("#totalEnllestides").textContent = totalEnllestides;
+  document.querySelector("#carregaTorn").textContent = calcularCarregaTorn(estat.tornActiu) + "/" + CAPACITAT_TORN;
+
+
 }
+
 
 function pintarInventari() {
   // TODO 4: Per a cada clau de CLAUS_INVENTARI, actualitza amb textContent
@@ -113,7 +135,9 @@ function pintarProgresDistrictes() {
   // Crea un li.progres__item amb:
   //   - span.progres__nom amb el nom del districte
   //   - span.progres__detall amb "X / Y enllestides · Z kg pendents"
+
 }
+
 
 function pintarHistorial() {
   // TODO 5: Buida #llistaHistorial (sense innerHTML).
