@@ -82,7 +82,14 @@ function trobarCarta(id) {
 function calcularCarregaTorn(torn) {
   // TODO 4: Recorre CARTES amb for...of i suma pesKg de les cartes
   // del torn indicat que són a estat.enllestides.
+  let totalEnllestides = 0;
+  for (const carta of CARTES) {
+    if (carta.torn === torn && estat.enllestides.indexOf(carta.codi) !== -1) {
+      totalEnllestides = totalEnllestides + carta.pesKg
+    }
+  } return totalEnllestides;
 }
+
 
 function pintarResum() {
   // TODO 4: Calcula total, enllestides, pendents, pes pendent i
@@ -94,6 +101,9 @@ function pintarResum() {
 function pintarInventari() {
   // TODO 4: Per a cada clau de CLAUS_INVENTARI, actualitza amb textContent
   // l'element indicat a SELECTORS_INVENTARI amb estat.inventari[clau].
+  for (const clau of CLAUS_INVENTARI) {
+    document.querySelector(SELECTORS_INVENTARI[clau]).textContent = estat.inventari[clau];
+  }
 }
 
 function pintarProgresDistrictes() {
