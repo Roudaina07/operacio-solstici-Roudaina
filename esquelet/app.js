@@ -135,15 +135,47 @@ function pintarProgresDistrictes() {
   // Crea un li.progres__item amb:
   //   - span.progres__nom amb el nom del districte
   //   - span.progres__detall amb "X / Y enllestides · Z kg pendents"
+  const tots = document.querySelector("#progresDistrictes");
+  tots.textContent = ""
+  for (const districte of DISTRICTES) {
+    if (districte !== "Tots") {
+      let total = 0;
+      let enlletides = 0;
+      let pendents = 0;
+      for (const carta of CARTES) {
+        if (carta.districte === districte) {
+          total = total + 1;
 
+          if (estat.enllestides.indexOf(carta.codi) !== -1) {
+            enlletides = enlletides + 1;
+          } else {
+            pendents = pendents + carta.pesKg;
+          }
+        }
+      }
+      const X = enlletides;
+      const Y = total;
+      const Z = pendents;
+
+      const item = document.createElement("li");
+      item.className = "progres__item";
+      const nom = document.createElement("span");
+      nom.className = "progres__nom";
+      nom.textContent = districte
+      const detall = document.createElement("span");
+      detall.className = "progres__detall";
+      detall.textContent = X + " / " + Y + "enllestides · " + Z + " kg pendents";
+      item.append(nom, detall);
+      tots.append(item);
+    }
+  }
 }
-
-
 function pintarHistorial() {
   // TODO 5: Buida #llistaHistorial (sense innerHTML).
   // Si estat.historial és buit, afegeix un li.historial__buit amb el text
   // "Encara no hi ha cap acció registrada."
   // Si no, crea un li amb textContent per a cada acció.
+
 }
 
 function ordenarCartes(llista) {
