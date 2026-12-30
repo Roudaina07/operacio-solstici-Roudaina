@@ -408,7 +408,25 @@ function reiniciarNit() {
   // enllestides, inventari inicial, historial i notes) però CONSERVA estat.tema.
   // Desa, sincronitza controls, aplica tema, repinta tots els panells
   // i buida #informeNit i #missatgeEstat.
-  
+  estat.districteActiu="Tots";
+  estat.prioritatActiva="Totes";
+  estat.cerca="";
+  estat.ordreActiu="cap";
+  estat.tornActiu=1;
+  estat.enllestides=[];
+  estat.inventari=INVENTARI_INICIAL;
+  estat.historial=[];
+  estat.notes="";
+  desarEstat();
+  aplicarTema();
+  sincronitzarControls();
+  pintarResum();
+  pintarInventari();
+  pintarProgresDistrictes();
+  pintarHistorial();
+  pintarCartes();
+  document.querySelector("#informeNit").textContent="";
+  document.querySelector("#missatgeEstat").textContent="";
 }
 
 function construirInforme() {
