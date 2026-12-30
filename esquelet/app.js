@@ -164,7 +164,7 @@ function pintarProgresDistrictes() {
       nom.textContent = districte
       const detall = document.createElement("span");
       detall.className = "progres__detall";
-      detall.textContent = X + " / " + Y + "enllestides · " + Z + " kg pendents";
+      detall.textContent = " " + X + "  /  " + Y + " " + "enllestides · " + Z + " kg pendents";
       item.append(nom, detall);
       tots.append(item);
     }
@@ -211,7 +211,7 @@ function ordenarCartes(llista) {
   }
   if (order === "prioritat") {
     estat.ordreActiu = "prioritat";
-    // aqui el for va comparando primero alta con las prioritat de carta si ya es egual lo añade a la lista que hemos creado hasta que los termina ypsa otra vez pero lo compara ahora con mitjana asi hasta que termini y les ordina
+    // aqui el for va comparando primero alta con las prioritat de carta si ya es egual lo añade a la lista que hemos creado hasta que los termina y pasa otra vez pero lo compara ahora con mitjana asi hasta que termini y les ordina
     for (const prioritatActiva of prioritat) {
       for (const carta of llista) {
         if (carta.prioritat === prioritatActiva) {
@@ -315,23 +315,46 @@ function pintarCartes() {
 
 function canviarDistricte(event) {
   // TODO 6: estat.districteActiu = event.target.value; desa i repinta.
+  estat.districteActiu = event.target.value;
+  desarEstat();
+  pintarCartes();
+
 }
+
 
 function canviarPrioritat(event) {
   // TODO 6: estat.prioritatActiva = event.target.value; desa i repinta.
+  estat.prioritatActiva = event.target.value;
+  desarEstat();
+  pintarCartes();
+
+
 }
+
 
 function canviarCerca(event) {
   // TODO 6: estat.cerca = event.target.value; desa i repinta.
+  estat.cerca = event.target.value;
+  desarEstat();
+  pintarCartes();
 }
 
 function canviarTorn(event) {
   // TODO 6: estat.tornActiu = Number(event.target.value); desa i repinta
   // el resum i les cartes (també la càrrega del torn).
+  estat.tornActiu = Number(event.target.value);
+  desarEstat();
+  pintarCartes();
+  pintarResum();
+
 }
 
 function canviarOrdre(event) {
   // TODO 6: estat.ordreActiu = event.target.value; desa i repinta les cartes.
+  estat.ordreActiu = event.target.value;
+  desarEstat();
+  pintarCartes();
+
 }
 
 function canviarNotes(event) {
