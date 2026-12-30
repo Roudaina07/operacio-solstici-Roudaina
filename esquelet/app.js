@@ -364,10 +364,24 @@ function canviarNotes(event) {
 function aplicarTema() {
   // TODO 8: Posa l'atribut data-tema a document.documentElement amb estat.tema
   // i actualitza aria-pressed de #botoTema ("true" si "clar", "false" si "nit").
+  document.documentElement.setAttribute("data-tema", estat.tema);
+  botoTema = document.querySelector("#botoTema");
+  if (estat.tema === "clar") {
+    botoTema.setAttribute("aria-pressed", "true");
+  } else {
+    botoTema.setAttribute("aria-pressed", "false");
+  }
 }
 
 function canviarTema() {
   // TODO 8: Alterna estat.tema entre "nit" i "clar", desa i aplica el tema.
+  if (estat.tema === "clar") {
+    estat.tema === "nit";
+  } else {
+    estat.tema === "clar";
+  }
+  desarEstat();
+  aplicarTema();
 }
 
 function registrarAccio(text) {
@@ -394,6 +408,7 @@ function reiniciarNit() {
   // enllestides, inventari inicial, historial i notes) però CONSERVA estat.tema.
   // Desa, sincronitza controls, aplica tema, repinta tots els panells
   // i buida #informeNit i #missatgeEstat.
+  
 }
 
 function construirInforme() {
