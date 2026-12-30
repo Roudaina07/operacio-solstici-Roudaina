@@ -175,6 +175,22 @@ function pintarHistorial() {
   // Si estat.historial és buit, afegeix un li.historial__buit amb el text
   // "Encara no hi ha cap acció registrada."
   // Si no, crea un li amb textContent per a cada acció.
+  const llista = document.querySelector("#llistaHistorial");
+  llista.textContent = "";
+
+  if (estat.historial.length === 0) {
+    const buit = document.createElement("li");
+    buit.className = "historial__buit";
+    buit.textContent = "Encara no hi ha cap acció registrada.";
+    llista.append(buit)
+  } else {
+    for (const acció of estat.historial) {
+      const item = document.createElement("li");
+      item.textContent = acció;
+      llista.append(item);
+
+    }
+  }
 
 }
 
